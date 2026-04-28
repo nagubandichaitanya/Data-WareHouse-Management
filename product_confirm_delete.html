@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="form-card">
+    <h2>Delete Product</h2>
+    <p>Are you sure you want to delete <strong>{{ product.name }}</strong> ({{ product.sku }})?</p>
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-actions">
+            <button type="submit" class="danger">Yes, delete</button>
+            <a href="{% url 'warehouse:dashboard' %}">Cancel</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="cards">
+    <article class="card">
+        <h3>Total Inventory Units</h3>
+        <p>{{ total_items }}</p>
+    </article>
+    <article class="card">
+        <h3>Low Stock Items</h3>
+        <p>{{ low_stock_count }}</p>
+    </article>
+    <article class="card">
+        <h3>Total Categories</h3>
+        <p>{{ total_categories }}</p>
+    </article>
+</section>
+
+<section class="toolbar">
+    <form method="get" class="search-form">
+        <input id="product-search" type="search" name="q" value="{{ query }}" placeholder="Search by SKU, name, category, location">
+        <button type="submit">Search</button>
+    </form>
+    <form method="post" action="{% url 'warehouse:seed_demo_data' %}" class="seed-form">
+        {% csrf_token %}
+        <label for="seed-count">Demo rows</label>
+        <input id="seed-count" type="number" name="count" value="300" min="1" max="5000">
+        <button type="submit">Load Demo Data</button>
+    </form>
+</section>
+
+<section>
+    <table id="products-table">
+        <thead>
+            <tr>
+                <th>SKU</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Qty</th>
+                <th>Reorder Level</th>
+                <th>Unit Price</th>
+                <th>Status</th>
+                <th>Location</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for product in products %}
+                <tr>
+                    <td>{{ product.sku }}</td>
+                    <td>{{ product.name }}</td>
+                    <td>{{ product.category.name }}</td>
+                    <td>{{ product.quantity }}</td>
+                    <td>{{ product.reorder_level }}</td>
+                    <td>${{ product.unit_price }}</td>
+                    <td>
+                        {% if product.quantity <= product.reorder_level %}
+                            <span class="badge warning">Low Stock</span>
+                        {% else %}
+                            <span class="badge ok">In Stock</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ product.warehouse_location }}</td>
+                    <td class="actions">
+                        <a href="{% url 'warehouse:product_update' product.id %}">Edit</a>
+                        <a class="danger-link" href="{% url 'warehouse:product_delete' product.id %}">Delete</a>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="9" class="empty">No products found.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

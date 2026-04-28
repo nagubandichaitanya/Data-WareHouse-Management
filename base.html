@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Warehouse Management</title>
+    <link rel="stylesheet" href="{% static 'warehouse/styles.css' %}">
+</head>
+<body>
+    <header class="header">
+        <h1>Data Warehouse Management</h1>
+        <nav>
+            <a href="{% url 'warehouse:dashboard' %}">Dashboard</a>
+            <a href="{% url 'warehouse:product_create' %}">Add Product</a>
+            <a href="/admin/">Admin</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                    <li class="message">{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+
+    <script src="{% static 'warehouse/app.js' %}"></script>
+</body>
+</html>

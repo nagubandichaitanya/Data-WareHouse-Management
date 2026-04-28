@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="form-card">
+    <h2>{{ action }} Product</h2>
+    <form method="post" class="product-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="form-actions">
+            <button type="submit">{{ action }}</button>
+            <a href="{% url 'warehouse:dashboard' %}">Cancel</a>
+        </div>
+    </form>
+</section>
+{% endblock %}
